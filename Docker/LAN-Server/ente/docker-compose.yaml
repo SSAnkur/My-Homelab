@@ -13,7 +13,7 @@ services:
       - "ENTE_DB_NAME=ente"
       - "ENTE_DB_PASSWORD=${DB_PASSWORD}"
       - "ENTE_DB_USER=ente"
-    image: "ghcr.io/ente-io/server:latest"
+    image: "ghcr.io/ente/server:latest"
     networks:
       - "ssankur"
     restart: "on-failure"
@@ -23,7 +23,7 @@ services:
     depends_on:
       ente-server:
         condition: "service_started"
-    image: "ghcr.io/ente-io/web:latest"
+    image: "ghcr.io/ente/web:latest"
     networks:
       - "ssankur"
     restart: "on-failure"
