@@ -1,9 +1,9 @@
 FROM golang:alpine AS build
-RUN apk add --no-cache alpine-sdk npm patch
-RUN git clone -b release-v0.107.79 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
+RUN apk add --no-cache alpine-sdk npm
+RUN git clone -b release-v1.0 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
 WORKDIR /AdGuardHome
-RUN wget https://patch-diff.githubusercontent.com/raw/AdguardTeam/AdGuardHome/pull/8571.patch
-RUN patch -p 1 -i 8571.patch
+RUN git fetch origin pull/8571/head:pr8571
+RUN git -c user.name=SSAnkur -c user.email=ankur7914@gmail.com merge --no-commit --no-ff pr8571
 RUN sed -i 's:CHANNEL = development:CHANNEL = release:' Makefile
 RUN make
 FROM alpine:latest
