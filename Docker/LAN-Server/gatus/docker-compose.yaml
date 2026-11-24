@@ -16,7 +16,7 @@ services:
       - "gotify.ssankur.com=10.1.4.2"
       - "hunt.ssankur.com=10.1.4.2"
       - "jellyfin.ssankur.com=10.1.4.2"
-      - "mirotalk.ssankur.com=10.1.4.2"
+      - "meet.ssankur.com=10.1.4.2"
       - "openspeedtest.ssankur.com=10.1.4.2"
       - "speedtest.ssankur.com=10.1.4.2"
     image: "ghcr.io/twin/gatus:latest"
@@ -184,6 +184,13 @@ configs:
             - "[STATUS] == 200"
           alerts:
             - type: "gotify"
+        - name: "Jitsi Meet"
+          group: "DMZ-Server"
+          url: "https://meet.ssankur.com"
+          conditions:
+            - "[STATUS] == 200"
+          alerts:
+            - type: "gotify"
         - name: "LibreSpeed"
           group: "DMZ-Server"
           url: "https://speedtest.ssankur.com"
@@ -203,13 +210,6 @@ configs:
           url: "tcp://10.1.4.2:25"
           conditions:
             - "[CONNECTED] == true"
-          alerts:
-            - type: "gotify"
-        - name: "MiroTalk"
-          group: "DMZ-Server"
-          url: "https://mirotalk.ssankur.com"
-          conditions:
-            - "[STATUS] == 200"
           alerts:
             - type: "gotify"
         - name: "Mosquitto"

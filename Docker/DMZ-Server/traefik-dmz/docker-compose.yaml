@@ -43,15 +43,27 @@ configs:
           jellyfin:
             rule: "Host(`jellyfin.ssankur.com`)"
             service: "jellyfin"
+          meet:
+            rule: "Host(`meet.ssankur.com`)"
+            service: "meet"
           mirotalk:
             rule: "Host(`mirotalk.ssankur.com`)"
-            service: "mirotalk"
+            middlewares:
+              - "mirotalk-to-jitsi"
+            service: "noop@internal"
           openspeedtest:
             rule: "Host(`openspeedtest.ssankur.com`)"
             service: "openspeedtest"
           speedtest:
             rule: "Host(`speedtest.ssankur.com`)"
             service: "speedtest"
+
+        middlewares:
+          mirotalk-to-jitsi:
+            redirectRegex:
+              regex: "^https?://mirotalk\\.ssankur\\.com/(?:join/)?(.*)"
+              replacement: "https://meet.ssankur.com/$${1}"
+              permanent: "true"
 
         services:
           files:
@@ -74,10 +86,10 @@ configs:
             loadBalancer:
               servers:
                 - url: "http://jellyfin:8096"
-          mirotalk:
+          meet:
             loadBalancer:
               servers:
-                - url: "https://mirotalk:3010"
+                - url: "http://jitsi-meet:8000"
           openspeedtest:
             loadBalancer:
               servers:

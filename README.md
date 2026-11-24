@@ -52,7 +52,7 @@ flowchart LR
     FW --> LAN
 
     subgraph DMZ["DMZ-Server · VLAN 40 · 10.1.4.2"]
-        TD[Traefik DMZ<br/>HTTP-01 challenge] --> DS[Jellyfin · Gitea · Pingvin Share<br/>MiroTalk · Gotify · Speedtests]
+        TD[Traefik DMZ<br/>HTTP-01 challenge] --> DS[Jellyfin · Gitea · Pingvin Share<br/>Jitsi Meet · Gotify · Speedtests]
     end
 
     subgraph LAN["LAN-Server · VLAN 10 · 10.1.1.253"]
@@ -68,7 +68,7 @@ flowchart LR
 All services are reachable at `https://<service>.ssankur.com`.
 
 - **LAN Traefik** obtains a wildcard `*.ssankur.com` certificate via the Cloudflare DNS-01 challenge, so internal services get valid TLS without being publicly reachable. It also proxies the infrastructure UIs (Proxmox, TrueNAS, OPNsense, OpenWrt, Scrutiny) and the DMZ-hosted admin UIs.
-- **DMZ Traefik** uses the HTTP-01 challenge and only routes the services meant to be public.
+- **DMZ Traefik** uses the HTTP-01 challenge and only routes the services meant to be public. Old `mirotalk.ssankur.com` links are permanently redirected to `meet.ssankur.com`, keeping the room name.
 - Routing is defined with Traefik's **file provider** (inline in each `docker-compose.yaml` via Compose `configs`) rather than container labels, so each proxy's routing table lives in one place.
 
 ## Services
@@ -111,7 +111,7 @@ All services are reachable at `https://<service>.ssankur.com`.
 | | qBittorrent (VPN) | Torrent client routed through a WireGuard tunnel |
 | Sharing & collaboration | [Gitea](https://about.gitea.com/) | Self-hosted Git |
 | | [Pingvin Share](https://github.com/stonith404/pingvin-share) | File sharing |
-| | [MiroTalk SFU](https://github.com/miroslavpejic85/mirotalksfu) | Video conferencing |
+| | [Jitsi Meet](https://jitsi.org/jitsi-meet/) | Video conferencing at `meet.ssankur.com` (web, Prosody, Jicofo and JVB containers; JWT auth with guest access) |
 | | [Nginx](https://nginx.org/) | Static site hosting |
 | Notifications | [Gotify](https://gotify.net/) | Push notifications |
 | | [Mailrise](https://github.com/YoRyan/mailrise) | SMTP-to-Gotify bridge for devices that only send email alerts (TrueNAS, …) |
@@ -232,7 +232,7 @@ Each service is a self-contained Compose project in its own folder. Persistent d
 - Shared Ansible tasks live in roles; host-specific values live in `group_vars` and `host_vars`.
 - Secrets are kept out of the repo: `secrets.yml` for Ansible, `.env` for Compose.
 - All containers join a shared external Docker network named `ssankur`, so Traefik can reach them by container name. The exception is the DMZ socket proxy, which stays on Docker's default bridge so other DMZ containers can't reach the Docker API.
-- Host ports are only published where needed (Traefik, DNS, MQTT, SMTP, etc.) and are bound to the host's specific IP rather than `0.0.0.0`.
+- Host ports are only published where needed (Traefik, DNS, MQTT, SMTP, Jitsi media over UDP 10000, etc.) and are bound to the host's specific IP rather than `0.0.0.0`.
 - Small service configs are embedded inline using Compose `configs:` with `content:`, keeping each service to a single file.
 - NAS shares are attached as external NFS Docker volumes (e.g. `TrueNAS`, `Vault`, `TrueNAS-RO-Movies`), created on each host by the `docker` role from the volumes listed in its `host_vars`.
 - Timezone is set to `Asia/Dhaka`; LinuxServer.io images run as `PUID/PGID=1000`.
@@ -269,6 +269,7 @@ No secrets are committed. Both halves of the repo reference them as placeholders
 | traefik (LAN) | `CF_DNS_API_TOKEN` |
 | qbittorrent-vpn | `PRIVATE_KEY`, `PUBLIC_KEY`, `VPN_SERVER_IP` |
 | immich, ente | `DB_PASSWORD` |
+| jitsi-meet | `JICOFO_AUTH_PASSWORD`, `JVB_AUTH_PASSWORD`, `JWT_APP_SECRET` |
 | mailrise | `SMTP_PASSWORD`, `GOTIFY_TOKEN_*` |
 | homepage | API keys / passwords for each dashboard widget |
 

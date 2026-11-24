@@ -22,9 +22,6 @@ configs:
         fileserver@mailrise.ssankur.com:
           urls:
             - "gotify://gotify/${GOTIFY_TOKEN_FILE_SERVER}"
-        mirotalk@mailrise.ssankur.com:
-          urls:
-            - "gotify://gotify/${GOTIFY_TOKEN_MIROTALK}"
         truenas@mailrise.ssankur.com:
           urls:
             - "gotify://gotify/${GOTIFY_TOKEN_TRUENAS}"

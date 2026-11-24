@@ -1,0 +1,98 @@
+networks:
+  ssankur:
+    external: "true"
+
+services:
+    jitsi-meet:
+        container_name: "jitsi-meet"
+        depends_on:
+            - "jitsi-jvb"
+        environment:
+            - "DISABLE_HTTPS=true"
+            - "ENABLE_AUTH=true"
+            - "ENABLE_GUESTS=true"
+            - "ENABLE_P2P=false"
+            - "ENABLE_REQUIRE_DISPLAY_NAME=true"
+            - "PUBLIC_URL=https://meet.ssankur.com"
+            - "TZ=Asia/Dhaka"
+            - "XMPP_BOSH_URL_BASE=http://jitsi-prosody:5280"
+        image: "ghcr.io/jitsi/web:stable"
+        networks:
+            - "ssankur"
+        read_only: "true"
+        restart: "on-failure"
+        tmpfs:
+            - "/config:size=16M,uid=1000,gid=1000"
+            - "/run:size=16M,mode=1750,exec"
+            - "/storage:size=16M,uid=1000,gid=1000"
+            - "/tmp:size=16M"
+            - "/usr/share/jitsi-meet/transcripts:size=16M,uid=1000,gid=1000"
+
+    jitsi-prosody:
+        container_name: "jitsi-prosody"
+        environment:
+            - "AUTH_TYPE=jwt"
+            - "ENABLE_AUTH=true"
+            - "ENABLE_GUESTS=true"
+            - "JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}"
+            - "JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}"
+            - "JWT_ALLOW_EMPTY=true"
+            - "JWT_APP_ID=jitsi"
+            - "JWT_APP_SECRET=${JWT_APP_SECRET}"
+            - "PUBLIC_URL=https://meet.ssankur.com"
+            - "TZ=Asia/Dhaka"
+            - "XMPP_MUC_MODULES=token_affiliation"
+        image: "ghcr.io/jitsi/prosody:stable"
+        networks:
+            - "ssankur"
+        read_only: "true"
+        restart: "on-failure"
+        tmpfs:
+            - "/config:size=16M,uid=1000,gid=1000"
+            - "/prosody-plugins-custom:size=16M,uid=1000,gid=1000"
+            - "/run:size=16M,mode=1750,exec"
+            - "/tmp:size=16M"
+            - "/var/lib/prosody:size=16M,uid=1000,gid=1000"
+
+    jitsi-jicofo:
+        container_name: "jitsi-jicofo"
+        depends_on:
+            - "jitsi-prosody"
+        environment:
+            - "AUTH_TYPE=jwt"
+            - "ENABLE_AUTO_OWNER=false"
+            - "JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}"
+            - "JICOFO_ENABLE_AUTH=false"
+            - "TZ=Asia/Dhaka"
+            - "XMPP_SERVER=jitsi-prosody"
+        image: "ghcr.io/jitsi/jicofo:stable"
+        networks:
+            - "ssankur"
+        read_only: "true"
+        restart: "on-failure"
+        tmpfs:
+            - "/config:size=16M,uid=1000,gid=1000"
+            - "/run:size=32M,mode=1750,exec"
+            - "/tmp:size=16M"
+
+    jitsi-jvb:
+        container_name: "jitsi-jvb"
+        depends_on:
+            - "jitsi-prosody"
+        environment:
+            - "JVB_ADVERTISE_IPS=10.1.4.2"
+            - "JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}"
+            - "JVB_STUN_SERVERS=stun.cloudflare.com:3478"
+            - "TZ=Asia/Dhaka"
+            - "XMPP_SERVER=jitsi-prosody"
+        image: "ghcr.io/jitsi/jvb:stable"
+        networks:
+            - "ssankur"
+        ports:
+            - "10.1.4.2:10000:10000/udp"
+        read_only: "true"
+        restart: "on-failure"
+        tmpfs:
+            - "/config:size=16M,uid=1000,gid=1000"
+            - "/run:size=32M,mode=1750,exec"
+            - "/tmp:size=16M"

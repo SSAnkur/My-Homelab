@@ -307,11 +307,11 @@ configs:
               server: "LAN-Server"
               container: "grocy"
               showStats: "true"
-          - MiroTalk:
-              icon: "/images/mirotalk.png"
-              href: "https://mirotalk.ssankur.com"
+          - Jitsi Meet:
+              icon: "/images/jitsi-meet.png"
+              href: "https://meet.ssankur.com"
               server: "DMZ-Server"
-              container: "mirotalk"
+              container: "jitsi-meet"
               showStats: "true"
           - Radicale:
               icon: "/images/radicale.png"
