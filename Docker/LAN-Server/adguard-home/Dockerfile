@@ -1,6 +1,6 @@
 FROM golang:alpine AS build
 RUN apk add --no-cache alpine-sdk npm
-RUN git clone -b release-v1.0 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
+RUN git clone -b v1.0.2 https://github.com/AdguardTeam/AdGuardHome.git /AdGuardHome
 WORKDIR /AdGuardHome
 RUN git fetch origin pull/8571/head:pr8571
 RUN git -c user.name=SSAnkur -c user.email=ankur7914@gmail.com merge --no-commit --no-ff pr8571
