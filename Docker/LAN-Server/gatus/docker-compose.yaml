@@ -192,7 +192,7 @@ configs:
           alerts:
             - type: "gotify"
         - name: "LibreSpeed"
-          group: "DMZ-Server"
+          group: "DMZ-K8s"
           url: "https://speedtest.ssankur.com"
           conditions:
             - "[STATUS] == 200"
@@ -234,7 +234,7 @@ configs:
           alerts:
             - type: "gotify"
         - name: "OpenSpeedTest"
-          group: "DMZ-Server"
+          group: "DMZ-K8s"
           url: "https://openspeedtest.ssankur.com"
           conditions:
             - "[STATUS] == 200"

@@ -93,11 +93,11 @@ configs:
           openspeedtest:
             loadBalancer:
               servers:
-                - url: "https://openspeedtest:3001"
+                - url: "http://10.1.4.20"
           speedtest:
             loadBalancer:
               servers:
-                - url: "https://librespeed:443"
+                - url: "http://10.1.4.20"
 
   traefik:
     content: |

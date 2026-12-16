@@ -274,15 +274,9 @@ configs:
           - LibreSpeed:
               icon: "/images/librespeed.png"
               href: "https://speedtest.ssankur.com"
-              server: "DMZ-Server"
-              container: "librespeed"
-              showStats: "true"
           - OpenSpeedTest:
               icon: "/images/openspeedtest.png"
               href: "https://openspeedtest.ssankur.com"
-              server: "DMZ-Server"
-              container: "openspeedtest"
-              showStats: "true"
 
       - Personal:
           - Ente Auth:

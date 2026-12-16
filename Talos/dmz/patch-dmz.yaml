@@ -1,0 +1,13 @@
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: factory.talos.dev/metal-installer/3cbe47354d9e61120789577b809fd5738aa607b0afbab74abb10216a4da57903:v1.14.8
+---
+apiVersion: v1alpha1
+kind: DHCPv4Config
+name: ens18
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig
+name: 10.1.4.10
+link: ens18
